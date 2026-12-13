@@ -1,0 +1,109 @@
+Build a simple, functional MVP of the following project:
+
+[INSERT PROJECT DESCRIPTION, MAIN FEATURES AND DESIGN IDEAS]
+
+The purpose of this version is to allow two developers to
+collaborate through GitHub, run the application locally on
+their respective computers, and experiment with the design
+before developing the full production version.
+
+1. Technology stack
+- Use React, Vite and TypeScript.
+- Use Tailwind CSS for styling.
+- Use npm for dependency management.
+- Avoid unnecessary dependencies.
+- Ensure compatibility with macOS and Windows.
+- Do not require Docker, external servers or paid services.
+
+2. Local development
+- The application must be runnable after cloning the
+  repository using only:
+    npm install
+    npm run dev
+- Enable hot reloading so design changes appear immediately.
+- Include all necessary configuration files.
+- Commit the package-lock.json file.
+- Specify the required Node.js version.
+
+3. Design and functionality
+- Prioritise the frontend, visual design and user experience.
+- Build all essential pages and navigation.
+- Make the interface responsive.
+- Use realistic mock data where a backend would normally
+  be required.
+- Use localStorage where temporary persistence is needed.
+- Ensure buttons and interactive elements work.
+- Make colours, typography, spacing and other design
+  variables easy to modify from a central location.
+
+4. Code structure
+- Create reusable, independent components.
+- Keep individual files reasonably small.
+- Separate presentation, application logic and mock data.
+- Use clear and consistent naming conventions.
+- Organise the project approximately as follows:
+
+  src/
+    components/
+    pages/
+    layouts/
+    styles/
+    data/
+    services/
+    hooks/
+    types/
+    assets/
+
+- Structure the application so that a real backend,
+  database and authentication system can be integrated
+  later without rebuilding the frontend.
+
+5. GitHub collaboration
+- Create a suitable .gitignore file.
+- Exclude node_modules, build outputs and secrets.
+- Include ESLint and Prettier configurations.
+- Create a CONTRIBUTING.md explaining how two developers
+  should collaborate using branches and pull requests.
+- Keep components modular to minimise merge conflicts
+  when both developers are editing different features.
+
+6. Documentation
+- Create a comprehensive README.md containing:
+  - Project overview
+  - Prerequisites
+  - Installation instructions
+  - Instructions for running locally
+  - How to make design changes
+  - Project structure
+  - How to pull and push changes through GitHub
+  - How to create and merge branches
+  - Known limitations of the MVP
+
+- Create an ARCHITECTURE.md explaining how the application
+  works and how it can be expanded into a production version.
+
+- Create an AGENTS.md containing coding conventions,
+  architectural decisions and instructions for future
+  Codex sessions, so both developers' AI assistants follow
+  the same standards.
+
+7. Verification
+- Install the dependencies.
+- Run the application.
+- Check that the production build succeeds.
+- Check for TypeScript and linting errors.
+- Verify that navigation and core interactions work.
+- Fix any errors before finishing.
+
+Important constraints:
+- Keep this version lightweight and easy to understand.
+- Do not overengineer the application.
+- Do not implement unnecessary production infrastructure.
+- Do not require API keys for the MVP.
+- Preserve the ability to expand the existing codebase.
+- The MVP should be a foundation for the final application,
+  not a disposable prototype.
+
+Implement the project directly in the current repository.
+Provide a short explanation of what you have built and the
+exact commands both developers need to run.
