@@ -329,7 +329,7 @@ body {
   display: none !important;
 }
 
-#cn2 .site-header {
+#cn2 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -390,13 +390,6 @@ body {
 
 #cn2 .diagram-progress {
   max-width: 460px;
-}
-
-#cn2 .step-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
 }
 
 #cn2 .exercise-nav {
