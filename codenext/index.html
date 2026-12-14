@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>CodeNext — Interactive Learning Academy</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="cn2">
+      <header class="site-header">
+        <div class="brand">
+          <div class="logo">&lt;/&gt;</div>
+          <div class="brand-name">
+            CodeNext<span class="brand-dot">.</span>
+            <div class="eyebrow">THE DEVELOPER ACADEMY</div>
+          </div>
+        </div>
+        <div class="header-status">
+          <span class="pill">V1 · Prototype</span>
+          <div class="muted" id="cn2header">0 exercises completed</div>
+        </div>
+      </header>
+      <div class="notice">
+        <strong>Learning prototype.</strong>
+        Code checks match a small set of expected patterns; they do not execute Python and may reject other
+        valid solutions. AI challenges use prepared examples, with no live AI tutor. Planned stages are
+        previews. No installation, account or internet connection is required.
+      </div>
+      <div id="savestatus" class="save" role="status"></div>
+      <nav class="nav" aria-label="Academy navigation">
+        <button data-page="home" class="active">⌂ Overview</button>
+        <button data-page="learn">Learn Python</button>
+        <button data-page="lab">Practice lab</button>
+        <button data-page="ai">AI Academy</button>
+        <button data-page="progress">Progress</button>
+      </nav>
+      <section data-view="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">YOUR FUTURE STARTS HERE</div>
+            <h2>
+              Think like a developer.
+              <br />
+              Build beyond the syntax.
+            </h2>
+            <p class="muted">
+              Master programming fundamentals, solve real problems and progressively learn to collaborate with
+              AI.
+            </p>
+            <div class="actions">
+              <button class="primary" id="cn2continue">Start learning →</button>
+              <button id="cn2explore">Explore AI Academy</button>
+            </div>
+          </div>
+          <svg
+            class="hero-graphic"
+            viewBox="0 0 245 180"
+            role="img"
+            aria-label="Human understanding, programming and artificial intelligence combine to create reliable software"
+          >
+            <path
+              d="M48 46H195M48 46L122 140M195 46L122 140"
+              fill="none"
+              stroke="var(--viz-border)"
+              stroke-width="2"
+              stroke-dasharray="4 4"
+            />
+            <circle cx="48" cy="46" r="36" fill="#28564e" fill-opacity=".95" />
+            <circle cx="195" cy="46" r="36" fill="#4e4273" fill-opacity=".95" />
+            <circle cx="122" cy="140" r="34" fill="#325877" fill-opacity=".95" />
+            <g fill="white" text-anchor="middle">
+              <text x="48" y="43" font-size="19">01</text>
+              <text x="48" y="57" font-size="9">THINK</text>
+              <text x="195" y="43" font-size="19">02</text>
+              <text x="195" y="57" font-size="9">CODE</text>
+              <text x="122" y="137" font-size="19">03</text>
+              <text x="122" y="151" font-size="9">AI</text>
+            </g>
+            <rect
+              x="83"
+              y="61"
+              width="79"
+              height="38"
+              rx="7"
+              fill="var(--viz-card)"
+              stroke="var(--viz-border)"
+            />
+            <text x="122" y="77" text-anchor="middle" font-size="10" fill="var(--viz-text)" font-weight="600">
+              Reliable
+            </text>
+            <text x="122" y="90" text-anchor="middle" font-size="10" fill="var(--viz-text)">software</text>
+          </svg>
+        </div>
+        <div class="grid2 mb-22">
+          <div class="panel">
+            <div class="eyebrow">FOUNDATIONS PROGRESS</div>
+            <div id="cn2homepct" class="metric my-7">0%</div>
+            <div class="bar"><div class="fill" id="cn2homebar"></div></div>
+            <p class="muted" id="cn2homecount">0 of 12 exercises completed</p>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">NEXT LESSON</div>
+            <h3 id="cn2nexttitle">Variables & assignment</h3>
+            <p class="muted">Learn, experiment and prove your understanding.</p>
+            <button id="cn2resume">Open lesson →</button>
+          </div>
+        </div>
+        <h3>Learning pathway</h3>
+        <p class="muted">Select a stage to explore what you will learn.</p>
+        <div class="road mt-12">
+          <button class="roaditem active" data-stage="0">
+            <span class="num">01</span>
+            <span>
+              <strong>Programming foundations</strong>
+              <br />
+              <span class="muted">Python syntax, logic and independent problem-solving</span>
+            </span>
+            <span class="spacer"></span>
+            <span class="pill">Available</span>
+          </button>
+          <button class="roaditem" data-stage="1">
+            <span class="num">02</span>
+            <span>
+              <strong>Developer thinking</strong>
+              <br />
+              <span class="muted">Functions, algorithms, debugging and testing</span>
+            </span>
+            <span class="spacer"></span>
+            <span class="pill">Planned</span>
+          </button>
+          <button class="roaditem" data-stage="2">
+            <span class="num">03</span>
+            <span>
+              <strong>AI-assisted development</strong>
+              <br />
+              <span class="muted">Prompt, understand, evaluate and improve</span>
+            </span>
+            <span class="spacer"></span>
+            <span class="pill">Preview</span>
+          </button>
+          <button class="roaditem" data-stage="3">
+            <span class="num">04</span>
+            <span>
+              <strong>Software engineering with AI</strong>
+              <br />
+              <span class="muted">Architecture, agents, Git and deployment</span>
+            </span>
+            <span class="spacer"></span>
+            <span class="pill">Planned</span>
+          </button>
+        </div>
+        <div class="panel mt-12" id="cn2stagedetail"></div>
+      </section>
+      <section data-view="learn" hidden>
+        <div class="lessonlayout">
+          <aside class="lessonnav">
+            <div class="eyebrow mb-12">STAGE 01</div>
+            <button data-module="0" class="active">01 · Variables</button>
+            <button data-module="1">02 · Data types</button>
+            <button data-module="2">03 · Operators</button>
+            <button data-module="3">04 · Boolean logic</button>
+            <p class="muted">Conditions, loops and functions are planned modules.</p>
+          </aside>
+          <div>
+            <div class="eyebrow" id="cn2lessonnumber">MODULE 01</div>
+            <h2 id="cn2lessonname"></h2>
+            <p id="cn2concept"></p>
+            <div class="panel my-15">
+              <div class="eyebrow">INTERACTIVE CONCEPT VISUALISER</div>
+              <svg
+                class="diagram diagram-lesson"
+                id="cn2visual"
+                viewBox="0 0 320 155"
+                role="img"
+                aria-label="Step by step programming concept"
+              ></svg>
+              <div class="step-controls">
+                <button id="cn2prevstep">← Previous</button>
+                <span class="muted" id="cn2stepcount"></span>
+                <button id="cn2nextstep">Next →</button>
+              </div>
+              <p id="cn2steptext" class="muted" aria-live="polite"></p>
+            </div>
+            <div class="exercise-nav" id="cn2exerciseNav">
+              <button data-ex="0">1 · Predict</button>
+              <button data-ex="1">2 · Write</button>
+              <button data-ex="2">3 · Debug</button>
+            </div>
+            <div class="panel">
+              <div class="exercise-head">
+                <div class="eyebrow" id="cn2extype"></div>
+                <span class="pill" id="cn2exstatus">Not completed</span>
+              </div>
+              <h3 class="mt-12" id="cn2question"></h3>
+              <pre class="code" id="cn2questioncode"></pre>
+              <div class="options" id="cn2answers"></div>
+              <div id="cn2editorwrap" hidden>
+                <div class="eyebrow mt-12 mb-7">YOUR CODE · MAIN.PY</div>
+                <textarea
+                  id="cn2editor"
+                  class="code"
+                  spellcheck="false"
+                  aria-label="Your Python code"
+                ></textarea>
+                <p class="muted">
+                  Prototype checker: checks expected code structure, not actual Python execution.
+                </p>
+                <div class="actions">
+                  <button id="cn2check" class="primary">Check code</button>
+                  <button id="cn2clearcode">Reset code</button>
+                </div>
+              </div>
+              <div id="cn2feedback" class="feedback" aria-live="polite"></div>
+              <div class="actions">
+                <button id="cn2hint">Get a hint</button>
+                <button id="cn2next" class="primary">Next exercise →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-view="lab" hidden>
+        <div class="eyebrow">APPLY YOUR KNOWLEDGE</div>
+        <h2>Practice lab</h2>
+        <p class="muted">Experiment with variables and see how a program transforms inputs into outputs.</p>
+        <div class="panel mt-14">
+          <h3>Mini-project · Budget calculator</h3>
+          <p>
+            Build a mental model of how a simple financial program works. Change the inputs to trace its
+            calculations.
+          </p>
+          <div class="grid2 my-14">
+            <label>
+              Income (£)
+              <input
+                class="budget-input"
+                type="number"
+                id="cn2income"
+                value="100"
+                min="0"
+                max="1000000"
+                step="0.01"
+              />
+            </label>
+            <label>
+              Expenses (£)
+              <input
+                class="budget-input"
+                type="number"
+                id="cn2expense"
+                value="65"
+                min="0"
+                max="1000000"
+                step="0.01"
+              />
+            </label>
+          </div>
+          <svg
+            class="diagram diagram-budget"
+            viewBox="0 0 320 207"
+            role="img"
+            aria-label="Budget calculation diagram showing inputs, subtraction, balance and Boolean comparison"
+          >
+            <g fill="var(--viz-panel)" stroke="var(--viz-border)">
+              <rect x="12" y="8" width="130" height="45" rx="8" />
+              <rect x="178" y="8" width="130" height="45" rx="8" />
+              <rect x="75" y="85" width="170" height="43" rx="8" />
+              <rect x="75" y="157" width="170" height="43" rx="8" />
+            </g>
+            <g stroke="var(--viz-muted)" fill="none">
+              <path
+                d="M77 53V67H160V82M243 53V67H160M155 77L160 82L165 77M160 128V154M155 149L160 154L165 149"
+              />
+            </g>
+            <g text-anchor="middle" fill="var(--viz-text)" font-size="12">
+              <text x="77" y="24" font-size="10">INPUT · INCOME</text>
+              <text id="cn2di" x="77" y="43" font-weight="650">100</text>
+              <text x="243" y="24" font-size="10">INPUT · EXPENSES</text>
+              <text id="cn2de" x="243" y="43" font-weight="650">65</text>
+              <text x="160" y="101" font-size="10">SUBTRACTION · BALANCE</text>
+              <text id="cn2db" x="160" y="119" font-weight="650">35</text>
+              <text x="160" y="173" font-size="10">COMPARISON · BALANCE ≥ 0</text>
+              <text id="cn2dt" x="160" y="191" font-weight="650">True</text>
+            </g>
+          </svg>
+          <div class="eyebrow mt-14 mb-7">EQUIVALENT PYTHON</div>
+          <pre class="code" id="cn2budgetcode"></pre>
+          <div class="eyebrow mt-12 mb-7">SIMULATED OUTPUT</div>
+          <div class="terminal" id="cn2budgetout" aria-live="polite"></div>
+          <p class="muted">
+            This interactive diagram calculates the equivalent result using JavaScript. It is not a Python
+            interpreter.
+          </p>
+        </div>
+        <div class="panel mt-14">
+          <h3>Debugging challenge</h3>
+          <p>What is wrong with the following program?</p>
+          <pre class="code">
+income = 100
+expenses = 65
+balance = expenses - income
+print(balance)</pre>
+          <div class="options" id="cn2laboptions"></div>
+          <p id="cn2labfeedback" aria-live="polite"></p>
+        </div>
+      </section>
+      <section data-view="ai" hidden>
+        <div class="eyebrow">STAGE 03 · INTERACTIVE PREVIEW</div>
+        <h2>
+          AI is your collaborator.
+          <br />
+          Not your replacement.
+        </h2>
+        <p>Learn to give instructions, understand the generated code and verify that it actually works.</p>
+        <div class="panel my-14">
+          <h4>The human-in-the-loop workflow</h4>
+          <svg
+            class="diagram diagram-ai"
+            viewBox="0 0 320 184"
+            role="img"
+            aria-label="Human defines requirements, AI generates code, human tests, human accepts or revises"
+          >
+            <g stroke="var(--viz-border)" fill="var(--viz-panel)">
+              <rect x="8" y="8" width="130" height="57" rx="8" />
+              <rect x="182" y="8" width="130" height="57" rx="8" />
+              <rect x="182" y="117" width="130" height="57" rx="8" />
+              <rect x="8" y="117" width="130" height="57" rx="8" />
+            </g>
+            <rect x="182" y="8" width="130" height="57" rx="8" fill="#6551a0" opacity=".12" />
+            <g fill="var(--viz-text)" text-anchor="middle" font-size="12">
+              <text x="73" y="25" font-size="9" fill="var(--viz-muted)">HUMAN</text>
+              <text x="73" y="42">Specify requirements</text>
+              <text x="73" y="55" font-size="9">What must it do?</text>
+              <text x="247" y="25" font-size="9" fill="var(--viz-muted)">ARTIFICIAL INTELLIGENCE</text>
+              <text x="247" y="42">Generate code</text>
+              <text x="247" y="55" font-size="9">Propose a solution</text>
+              <text x="247" y="134" font-size="9" fill="var(--viz-muted)">HUMAN + AI</text>
+              <text x="247" y="151">Test and verify</text>
+              <text x="247" y="164" font-size="9">Check edge cases</text>
+              <text x="73" y="134" font-size="9" fill="var(--viz-muted)">HUMAN</text>
+              <text x="73" y="151">Accept or revise</text>
+              <text x="73" y="164" font-size="9">Take responsibility</text>
+            </g>
+            <g fill="none" stroke="var(--viz-muted)" stroke-width="1.5">
+              <path
+                d="M138 36H178L172 30M178 36L172 42M247 65V113L241 107M247 113L253 107M182 145H142L148 139M142 145L148 151M73 117V69L67 75M73 69L79 75"
+              />
+            </g>
+            <text x="83" y="94" font-size="10" fill="var(--viz-muted)">Iterate</text>
+          </svg>
+        </div>
+        <div class="panel">
+          <div class="ai-head">
+            <span class="eyebrow" id="cn2aitype"></span>
+            <span class="pill" id="cn2ainum">1 / 3</span>
+          </div>
+          <h3 class="mt-12" id="cn2aiquestion"></h3>
+          <pre class="code" id="cn2aicode"></pre>
+          <div class="options" id="cn2aianswers"></div>
+          <div id="cn2aifeedback" class="feedback" aria-live="polite"></div>
+          <button id="cn2ainext" class="primary">Next challenge →</button>
+        </div>
+        <p class="muted">These challenges contain prepared examples, not responses from a live AI model.</p>
+      </section>
+      <section data-view="progress" hidden>
+        <div class="eyebrow">LEARNING ANALYTICS</div>
+        <h2>
+          Measure understanding.
+          <br />
+          Not just completion.
+        </h2>
+        <p class="muted">
+          Your results distinguish independently solved exercises from those completed with assistance.
+        </p>
+        <div class="skills my-16" id="cn2metrics"></div>
+        <div class="panel">
+          <h3>Module mastery</h3>
+          <div id="cn2mastery"></div>
+        </div>
+        <div class="panel mt-14">
+          <h3>From coding to AI engineering</h3>
+          <svg
+            class="diagram diagram-progress"
+            viewBox="0 0 320 190"
+            role="img"
+            aria-label="Conceptual progression of technical competence and delegated AI responsibility"
+          >
+            <g fill="none" stroke="var(--viz-border)">
+              <path d="M31 15V143H308" />
+              <path d="M31 47H308M31 79H308M31 111H308" stroke-dasharray="3 3" />
+            </g>
+            <g fill="var(--viz-muted)" font-size="9">
+              <text x="2" y="20">High</text>
+              <text x="4" y="143">Low</text>
+              <text x="48" y="158" text-anchor="middle">Learn</text>
+              <text x="132" y="158" text-anchor="middle">Debug</text>
+              <text x="214" y="158" text-anchor="middle">Delegate</text>
+              <text x="295" y="158" text-anchor="middle">Build</text>
+            </g>
+            <path d="M48 117L132 76L214 40L295 23" stroke="#31917b" fill="none" stroke-width="3" />
+            <path
+              d="M48 139L132 122L214 67L295 38"
+              stroke="#9276cb"
+              stroke-dasharray="5 4"
+              fill="none"
+              stroke-width="3"
+            />
+            <g fill="var(--viz-text)" font-size="9">
+              <path d="M20 178H38" stroke="#31917b" stroke-width="3" />
+              <text x="43" y="181">Human competence</text>
+              <path d="M172 178H190" stroke="#9276cb" stroke-dasharray="4 3" stroke-width="3" />
+              <text x="195" y="181">AI delegation</text>
+            </g>
+          </svg>
+          <p class="muted">Conceptual educational model, not empirical performance data.</p>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <span class="muted">
+          CodeNext · Offline learning prototype
+          <br />
+          Progress is stored only in this browser, when permitted. It is not included when you share this
+          file.
+        </span>
+        <button id="cn2reset">Reset progress</button>
+      </footer>
+
+      <script src="js/skript.js"></script>
+    </div>
+  </body>
+</html>

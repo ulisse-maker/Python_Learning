@@ -1,0 +1,16 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Editoren
+.vscode/
+.idea/
+
+# Abhängigkeiten und Builds (für später)
+node_modules/
+dist/
+build/
+
+# Geheimnisse
+.env
+.env.*
