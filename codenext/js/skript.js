@@ -4,6 +4,8 @@
   const find = (selector) => app.querySelector(selector);
   const findAll = (selector) => [...app.querySelectorAll(selector)];
   const STORAGE_KEY = "codenext-standalone-v1";
+  const setActive = (selector, isActive) =>
+    findAll(selector).forEach((el) => el.classList.toggle("active", isActive(el)));
   const predict = (question, code, opts, answer, hints, explain) => ({
     question,
     code,
@@ -255,8 +257,8 @@
   function page(name) {
     state.page = name;
     findAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== name));
+    setActive("[data-page]", (el) => el.dataset.page === name);
     findAll("[data-page]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.page === name);
       if (el.dataset.page === name) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     });
@@ -269,10 +271,11 @@
       n = completed.length,
       pct = Math.round((n / 12) * 100),
       ind = completed.filter((k) => state.done[k].independent).length;
-    find("#cn2header").textContent = `${n} of 12 exercises completed`;
+    const completedText = `${n} of 12 exercises completed`;
+    find("#cn2header").textContent = completedText;
     find("#cn2homepct").textContent = pct + "%";
     find("#cn2homebar").style.width = pct + "%";
-    find("#cn2homecount").textContent = `${n} of 12 exercises completed`;
+    find("#cn2homecount").textContent = completedText;
     let next = ids.find((k) => !state.done[k]);
     find("#cn2nexttitle").textContent = next
       ? lessons[Number(next[0])].title
@@ -335,24 +338,19 @@
     find("#cn2lessonname").textContent = l.title;
     find("#cn2concept").textContent = l.concept;
     find("#cn2lessonnumber").textContent = `MODULE 0${state.module + 1}`;
-    findAll("[data-module]").forEach((b) =>
-      b.classList.toggle("active", Number(b.dataset.module) === state.module),
-    );
+    setActive("[data-module]", (b) => Number(b.dataset.module) === state.module);
     diagram();
     exercise();
   }
   function mark() {
-    if (!state.done[exerciseKey()])
-      state.done[exerciseKey()] = { independent: !(state.hints[exerciseKey()] > 0) };
+    if (!state.done[exerciseKey()]) state.done[exerciseKey()] = { independent: !(hintsUsed() > 0) };
     find("#cn2exstatus").textContent = "Completed";
     metrics();
     save();
   }
   function exercise() {
     let e = currentExercise();
-    findAll("[data-ex]").forEach((b) =>
-      b.classList.toggle("active", Number(b.dataset.ex) === state.exercise),
-    );
+    setActive("[data-ex]", (b) => Number(b.dataset.ex) === state.exercise);
     find("#cn2extype").textContent = ["PREDICT THE OUTPUT", "WRITE CODE", "DEBUG CODE"][
       state.exercise
     ];
@@ -367,27 +365,38 @@
         ? state.drafts[exerciseKey()]
         : e.starter || "";
     if (e.opts)
-      e.opts.forEach((label, index) => {
-        let b = document.createElement("button");
-        b.textContent = label;
-        b.onclick = () => {
-          findAll("#cn2answers button").forEach((x) => x.classList.remove("correct", "wrong"));
-          b.classList.add(index === e.answer ? "correct" : "wrong");
-          find("#cn2feedback").textContent =
-            index === e.answer
-              ? "Correct. " + e.explain
-              : "Not yet. Trace the values and try again.";
-          if (index === e.answer) mark();
-        };
-        find("#cn2answers").append(b);
-      });
+      choices(
+        "#cn2answers",
+        "#cn2feedback",
+        e.opts,
+        e.answer,
+        "Correct. " + e.explain,
+        "Not yet. Trace the values and try again.",
+        mark,
+      );
     find("#cn2next").textContent =
       state.module === 3 && state.exercise === 2 ? "View progress →" : "Next exercise →";
     showHints();
     save();
   }
+  function choices(listId, feedbackId, options, answer, rightText, wrongText, onRight) {
+    find(listId).replaceChildren();
+    options.forEach((label, index) => {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.onclick = () => {
+        const right = index === answer;
+        findAll(listId + " button").forEach((x) => x.classList.remove("correct", "wrong"));
+        button.classList.add(right ? "correct" : "wrong");
+        find(feedbackId).textContent = right ? rightText : wrongText;
+        if (right) onRight();
+      };
+      find(listId).append(button);
+    });
+  }
+  const hintsUsed = () => Number(state.hints[exerciseKey()]) || 0;
   function showHints() {
-    let n = Math.min(2, Number(state.hints[exerciseKey()]) || 0);
+    let n = Math.min(2, hintsUsed());
     find("#cn2hint").textContent = n < 2 ? `Get a hint (${n}/2 used)` : "Both hints shown";
     find("#cn2hint").disabled = n === 2;
     let old = find("#cn2feedback .hinttext");
@@ -449,7 +458,7 @@
     exercise();
   };
   find("#cn2hint").onclick = () => {
-    state.hints[exerciseKey()] = Math.min(2, (Number(state.hints[exerciseKey()]) || 0) + 1);
+    state.hints[exerciseKey()] = Math.min(2, hintsUsed() + 1);
     showHints();
     save();
   };
@@ -508,7 +517,7 @@
   findAll("[data-stage]").forEach(
     (b) =>
       (b.onclick = () => {
-        findAll("[data-stage]").forEach((x) => x.classList.toggle("active", x === b));
+        setActive("[data-stage]", (x) => x === b);
         find("#cn2stagedetail").textContent = stages[Number(b.dataset.stage)];
       }),
   );
@@ -568,31 +577,25 @@
     find("#cn2aiquestion").textContent = a.question;
     find("#cn2aicode").textContent = a.code;
     find("#cn2aifeedback").textContent = "";
-    find("#cn2aianswers").replaceChildren();
-    a.opts.forEach((label, i) => {
-      let b = document.createElement("button");
-      b.textContent = label;
-      b.onclick = () => {
-        findAll("#cn2aianswers button").forEach((x) => x.classList.remove("correct", "wrong"));
-        b.classList.add(i === a.answer ? "correct" : "wrong");
-        find("#cn2aifeedback").textContent =
-          i === a.answer
-            ? "Correct. " + a.explain
-            : "Try again. " +
-              (state.aiIndex === 0
-                ? "Look for clear constraints and tests."
-                : state.aiIndex === 1
-                  ? "Consider one-item and empty lists."
-                  : "Check the exact admission threshold.");
-        if (i === a.answer) {
-          state.ai[state.aiIndex] = true;
-          find("#cn2ainum").textContent = `${state.aiIndex + 1} / 3 · Completed`;
-          metrics();
-          save();
-        }
-      };
-      find("#cn2aianswers").append(b);
-    });
+    const tips = [
+      "Look for clear constraints and tests.",
+      "Consider one-item and empty lists.",
+      "Check the exact admission threshold.",
+    ];
+    choices(
+      "#cn2aianswers",
+      "#cn2aifeedback",
+      a.opts,
+      a.answer,
+      "Correct. " + a.explain,
+      "Try again. " + tips[state.aiIndex],
+      () => {
+        state.ai[state.aiIndex] = true;
+        find("#cn2ainum").textContent = `${state.aiIndex + 1} / 3 · Completed`;
+        metrics();
+        save();
+      },
+    );
     find("#cn2ainext").textContent =
       state.aiIndex === 2 ? "Review first challenge →" : "Next challenge →";
     save();
